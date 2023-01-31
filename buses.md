@@ -5,4 +5,6 @@
 * **In address MSB is sent first.**
 * **For continuous transfer the address remains same but data is sent back to back alongwith ack bits.**
 * **To start the sda line goes high to low and scl is high**
-* **To stop the sda line goes low to high. and scl is high**
+* **To stop the sda line goes low to high. and scl is high**  
+* **Tri state buffers are used to avoid traffic and conflicts between multiple masters like sda_o is the input to tristate with sda_en as enable and sda_o as output.**  
+* **In I2C when sda_o is HIGH sda_en is 0 as the bus will be always high no need of mentioning again but when sda_o is LOW then sda_en is HIGH and drives the SDA line LOW and as I2C is ZERO dominant protocol.** 
