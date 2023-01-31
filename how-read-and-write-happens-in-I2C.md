@@ -6,7 +6,8 @@ As shown in the above figure after start, the address is being sent by the maste
 If R==1,then READ happens,  
 If R==0,then WRITE happens,    
 
-**WRITE operation :**  
+**WRITE operation :**    
+At the start the bus is in the hands of master when`START BIT = 0`is given by the master we have `ADDRESS of SLAVE =A6 A5 A4 A3 A2 A1 A0` starting from MSB after which the `READ BIT=0` is obtained  and the`ADDRESS of REGISTER=B6 B5 B4 B3 B2 B1 B0`followed by the`ACK=0`made by slave
 
 ![image](https://user-images.githubusercontent.com/113414009/215694891-e442cb6a-78f8-46bc-b158-6f79c8f9c3dc.png)
 
