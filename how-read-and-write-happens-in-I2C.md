@@ -1,8 +1,19 @@
 ![image](https://user-images.githubusercontent.com/113414009/215675233-9f45a56f-b212-4dbc-b5b2-3a78e0c250b9.png)
     
   
-As shown in the above figure after start, the address is being sent by the master telling the responder's address.we have a **read bit** can also be called as **inverted write bit** which describes the operation to be performed with the slave.  
+As shown in the above figure after start, the address is being sent by the master telling the responder's address.we have a **read bit** can also be called as **inverted write bit** which describes the operation to be performed with the slave.    
+* In the figure the shaded part means the bus is controlled by master and non-shaded or white bits says the bus is in the hands of slave.  
 If R==1,then READ happens,  
-If R==0,then WRITE happens,  
+If R==0,then WRITE happens,    
+
+**WRITE operation :**  
+
+![image](https://user-images.githubusercontent.com/113414009/215694891-e442cb6a-78f8-46bc-b158-6f79c8f9c3dc.png)
+
+
 **READ operation :**  
-In read transaction the master READS the data bit by bit starting from the MSB
+Master while reading,sends start bit followed by address and at the end of address read bit is given as HIGH so master will read the data from particular register at that address from respective slave as shown,(see the red part)
+  
+![image](https://user-images.githubusercontent.com/113414009/215695122-0fa48d77-d84e-44aa-9750-d454ffc4e9c4.png)    
+  
+[REFERENCE](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwjn96iih_H8AhWVZ2wGHUTuCZQQFnoECA0QAw&url=https%3A%2F%2Fwww.ti.com%2Flit%2Fslva704&usg=AOvVaw2y9NsjvSmjzkF_5xn_OnYH)
