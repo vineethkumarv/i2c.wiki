@@ -1,6 +1,5 @@
-## I2C Data Transmission Architecture
-
-![Introduction-to-I2C-Message-Frame-and-Bit-2](https://user-images.githubusercontent.com/110443214/215275150-33203799-040f-40d7-96e5-3c1b40b220d3.png)
+## I2C Data Transmission Architecture 
+<img src="https://user-images.githubusercontent.com/110443214/215275150-33203799-040f-40d7-96e5-3c1b40b220d3.png" width="700" height="200">
 
                                           Figure.1. Data Frame
 
