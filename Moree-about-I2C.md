@@ -49,8 +49,9 @@ There are 3 pins for tristate buffer sda_oen/scl_oen, sda_0/scl_o and sda_i/scl_
 
 ## Can one master talk to another master or one slave talk to another in i2c protocol?   
 The concept of master and slave is based on the addresses.so at a time one I2C device can talk to only on another I2C device.
-* If two devices start a transaction at a time the device whose slaves's address is less will be selected because lesbased on the address
-
+* If two devices start a transaction at a time the device whose slaves's address is less it will be selected because based on the address the dominant ZERO applies.
+## Repeated start condition
+If the master wants to continue the operations on a same slave repeated start bit is sent suppose if a master is writing on a slave and after writing the maser wants to read from the same slave memory repeated start bit is sent to allocate bus for the same master even for the next operation.
 ## Features  
 * Two wire communication so less space,less power,less interconnections.
 * It is a true multi-controller bus, including collision detection and arbitration to prevent
