@@ -8,14 +8,21 @@ If R==1,then READ happens,
 If R==0,then WRITE happens,    
 
 **WRITE operation :**    
-At the start the bus is in the hands of master when`START BIT = 0`is given by the master we have `ADDRESS of SLAVE =A6 A5 A4 A3 A2 A1 A0` starting from MSB after which the `READ BIT=0` is obtained  and the`ADDRESS of REGISTER=B6 B5 B4 B3 B2 B1 B0`followed by the`ACK=0`made by slave
+* At the start the bus is in the hands of master when`START BIT = 0`is given by the master.
+* We have `ADDRESS of SLAVE` starting from MSB after which the `READ BIT=0` is obtained after this the bus will be handed over to slave by arbiter to get `ACK=0`.
+* After acknowledgement from the slave the bus will be handed back to the Master/controller to send `data`,after each `byte` the slave will respond with acknowledgment till all the data has being sent.
+* When the operation is finished a stop bit `p`  will be sent indicating the end of operation and release of bus.
 
-![image](https://user-images.githubusercontent.com/113414009/215694891-e442cb6a-78f8-46bc-b158-6f79c8f9c3dc.png)
+![image](https://user-images.githubusercontent.com/113414009/216313044-63ff47dc-374b-4bd9-ac1a-218190686a83.png)  
 
+               Bit frame while write operation
 
-**READ operation :**  
-Master while reading,sends start bit followed by address and at the end of address read bit is given as HIGH so master will read the data from particular register at that address from respective slave as shown,(see the red part)
+**READ operation :**    
+* READ happens similar to WRITE with `READ BIT=1` and ACK will be given by the Master this time.
+* Here Master will be transmitter till address ACK is obtained and then the bus is handled to Slave and it will be the transmitter since then, seeking acknowledgment from master for each byte 
+* Finally when all the data is being read,master will make the `negative ack` means will hold the bus high indicating the finish of transfer and gets hold of the bus back to give a stop bit saying finish of operation.
   
-![image](https://user-images.githubusercontent.com/113414009/215695122-0fa48d77-d84e-44aa-9750-d454ffc4e9c4.png)    
-  
-[REFERENCE](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwjn96iih_H8AhWVZ2wGHUTuCZQQFnoECA0QAw&url=https%3A%2F%2Fwww.ti.com%2Flit%2Fslva704&usg=AOvVaw2y9NsjvSmjzkF_5xn_OnYH)
+![image](https://user-images.githubusercontent.com/113414009/216313593-3c1f591a-840c-46a5-a65d-3aef5bf30c16.png)
+
+            Bit frame while read operation
+
