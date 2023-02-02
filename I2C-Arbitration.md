@@ -12,7 +12,7 @@ In I2C we have multi-master and multi-slave concept which uses only two lines to
 
 * When two masters start a transfer at the same time. During the transfer, the masters constantly monitor SDA and SCL.The point at which the masters `sda_i` will not match with the  If one of them detects that SDA is low when it should actually be high, it assumes that another master is active and immediately stops its transfer. This process is called arbitration.  
 
-## working of a arbiter  
+## Working of an Arbiter  
 
 ![i2c arbitration](https://user-images.githubusercontent.com/110411714/216257919-201e66fb-0bb5-4df5-a73a-d947e5013a85.jpeg)
 
