@@ -1,1 +1,1 @@
-tis is I@C wiki
+This is I2C wiki
