@@ -8,9 +8,9 @@ In I2C we have multi-master and multi-slave concept which uses only two lines to
 
 * Several I2C multi-masters can be connected to the same I2C bus and operate concurrently. So, if both trying to transmit different data onto **SDA** line then data will be lost.  
 
-* I2C is a Dominant ZERO protocol and uses a method of clock synchronization and arbitration to ensure that one controller that gains control and does so without compromising its communication. This Bus arbitration occurs only when two or more masters start a transfer at the same time. 
+* I2C is a Dominant ZERO protocol and uses a method of clock synchronization and arbitration to ensure that only one master can communicate at a time. This Bus arbitration occurs only when two or more masters start a transfer at the same time. 
 
-* However, it may happen that two masters start a transfer at the same time. During the transfer, the masters constantly monitor SDA and SCL. If one of them detects that SDA is low when it should actually be high, it assumes that another master is active and immediately stops its transfer. This process is called arbitration.  
+* When two masters start a transfer at the same time. During the transfer, the masters constantly monitor SDA and SCL.The point at which the masters `sda_i` will not match with the  If one of them detects that SDA is low when it should actually be high, it assumes that another master is active and immediately stops its transfer. This process is called arbitration.  
 
 ## we will see how are the controllers use arbitration to determine which controller wins the bus without disruptive contention.  
 
