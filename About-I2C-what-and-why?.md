@@ -47,11 +47,6 @@ As the number of devices needed to be accumulated on the board increased there w
 
 * I2C requires a mere two wires, like asynchronous serial, but those two wires can support up to 128 peripheral devices. Also, unlike SPI, I2C can support a multi-controller system, allowing more than one controller to communicate with all peripheral devices on the bus (although the controller devices can't talk to each other over the bus and must take turns using the bus lines).
 * Data rates fall between asynchronous serial and SPI,most I2C devices can communicate at 100kHz or 400kHz. There is some overhead with I2C for every 8 bits of data to be sent, one extra bit of meta data (the "ACK/NACK" bit) must be transmitted.
-* The hardware required to implement I2C is more complex than SPI, but less than asynchronous serial. It can be fairly trivially implemented in software. 
-Let us know the disadvantages of other serial protocols which lead to I2C       
-* Serial ports are asynchronous (no clock data is transmitted), devices using them must agree ahead of time on a data rate. The two devices must also have clocks that are close to the same rate and will remain so--excessive differences between clock rates on either end will cause garbled data.
-* Asynchronous serial ports require hardware overhead.  
-* They are inherently suited to communications between two, and only two, devices. While it is possible to connect multiple devices to a single serial port, is always an issue and must be dealt with carefully to prevent damage to the devices in question, usually through external hardware.      
-* The most obvious drawback of SPI is the number of pins required. Connecting a single controller to a single peripheral  with an SPI bus requires four lines, each additional peripheral device requires one additional chip select I/O pin on the controller.Also, the large number of connections for each device can make routing signals more difficult in tight PCB layout situations.
-* SPI only allows one controller on the bus, but it does support an arbitrary number of peripherals.
+* The hardware required to implement I2C is more complex than SPI, but less than asynchronous serial. It can be fairly trivially implemented in software.   
+
 
