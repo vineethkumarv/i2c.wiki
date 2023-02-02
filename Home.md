@@ -1,1 +1,1 @@
-This is I2C wiki
+Find a pleasant info about I2C here!
