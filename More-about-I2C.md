@@ -1,21 +1,15 @@
-## I2C protocol - **START and STOP**
+## START and STOP conditions in I2C.**   
+I2c has extra start and stop bits called overhead bits. By default SDA and SCL lines have high impedance (because of the presence of pull up resistor on the bus, the bus lines are driven to logic high) 
 
 I2C communication is initiated from the master device with an I2C start condition. If the bus is open, an I2C master may claim the bus for communication by sending an I2C START condition. To do this, the master device first pulls the SDA low and then pulls the SCL low. This sequence indicates that the master device is claiming the I2C bus for communication, forcing other master devices on the bus to hold their communication.
 When the master device has completed its communication, it releases the SCL high and then releases the SDA high. This indicates an I2C STOP condition. This releases the bus to allow other masters to communicate or to allow for the same master to 11 communicate with another device.   
 
-![Untitled Diagram drawio (21)](https://user-images.githubusercontent.com/106074838/215311332-33cd35b5-4e24-42cf-ad3b-55ffe06d9c61.png)
-
-                 START and STOP  
-
-## **What is I2C protocol.**    
-
-I2c (Inter-Integrated Circuit) protocol is a serial communication protocol and is normally used for short distance communication means communication within same circuit board. It's a simple bus having 2 wires for data communication between master and slaves they are SDA and SCL. SDA is data signal line (Serial data), SCL is clock signal line(Serial clock used for all data communication).   
-I2C supports multi-master and multi-slaves, so many masters can use the bus at a given time with some priority(arbitration). It is a half duplex protocol (either master or slave can send data at a time through SDA line). Either write or read operation can be performed via bus at a time.
- 
-## **Start and stop conditions in i2C.**   
-I2c has extra start and stop bits called overhead bits. By default SDA and SCL lines have high impedance (because of the presence of pull up resistor on the bus, the bus lines are driven to logic high) hence by default, the bus lines will be in logic high condition (1). Whenever the SDA line is logic 0 and SCL line is logic 1, the masters can recognize the start condition and hence drives the data over the bus. After the successful transmission of data over the bus, SDA line is driven to logic high (1) and SCL will be in the same logic 1 state, this indicates the stop condition in i2c.    
 **START CONDITION :** SDA = logic 0;  SCL = logic 1;       
-**STOP CONDITION :** SDA = logic 1;   SCL = logic 1;    
+**STOP CONDITION :** SDA = logic 1;   SCL = logic 1;  
+
+<img src="https://user-images.githubusercontent.com/106074838/215311332-33cd35b5-4e24-42cf-ad3b-55ffe06d9c61.png" width ="500" >
+                 
+                   START and STOP 
 
 ## Is there any device in i2c to give priority to the master during arbitration?  
      
@@ -46,7 +40,8 @@ Truth table:
 |0|0|z|
 |1|0|z|
 |0|1|0|
-|1|1|1|                  
+|1|1|1|     
+             
 ## How tristate buffer helps in driving values from master to slave.  
 There are 3 pins for tristate buffer sda_oen/scl_oen, sda_0/scl_o and sda_i/scl_i. Let us see how datas are driven on SDA bus. if sda_oen is logic '1', tristate buffer is turned on and the value which is given at the input pin will be driven at the output pin as well. if sda_oen is logic '0', then the tristate buffer is turned off hence there will be no flow of data from the input pin to the output pin.   
     
@@ -67,6 +62,9 @@ The concept of master and slave is based on the addresses.
 data corruption if two or more controllers simultaneously initiate data transfer.
 * Serial, 8-bit oriented, bidirectional data transfers can be made at up to 100 kbit/s in the
 Standard-mode, up to 400 kbit/s in the Fast-mode, up to 1 Mbit/s in Fast-mode Plus, or
-up to 3.4 Mbit/s in the High-speed mode.
-* Serial, 8-bit oriented, unidirectional data transfers up to 5 Mbit/s in Ultra Fast-mode  
-* default pull up resistors make less switching thus saves power avoiding power consumption. 
+up to 3.4 Mbit/s in the High-speed mode. 
+* default pull up resistors make less switching thus saves power avoiding power consumption.   
+* Serial communication protocol ,normally used for short distance communication means communication within same circuit board. 
+* I2C supports multi-master and multi-slaves, so many masters can use the bus at a given time with some priority(arbitration). 
+* Half duplex protocol (either master or slave can send data at a time through SDA line).
+* Either write or read operation can be performed via bus at a time.
