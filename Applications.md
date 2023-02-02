@@ -6,7 +6,7 @@ I2C is a inter integrated circuit. It is a serial communication protocol used to
 * Reading hardware sensors
 * Communicating with multiple micro-controller
 
-# Advantages of I2C  
+## Advantages of I2C  
 * I2C is half duplex communication 
 * It provides flexible data transmission rates.
 * It provides long-distance communication than SPI.
