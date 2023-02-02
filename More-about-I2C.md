@@ -1,3 +1,12 @@
+## I2C protocol - **START and STOP**
+
+I2C communication is initiated from the master device with an I2C start condition. If the bus is open, an I2C master may claim the bus for communication by sending an I2C START condition. To do this, the master device first pulls the SDA low and then pulls the SCL low. This sequence indicates that the master device is claiming the I2C bus for communication, forcing other master devices on the bus to hold their communication.
+When the master device has completed its communication, it releases the SCL high and then releases the SDA high. This indicates an I2C STOP condition. This releases the bus to allow other masters to communicate or to allow for the same master to 11 communicate with another device.   
+
+![Untitled Diagram drawio (21)](https://user-images.githubusercontent.com/106074838/215311332-33cd35b5-4e24-42cf-ad3b-55ffe06d9c61.png)
+
+                 START and STOP  
+
 ## **What is i2c protocol.**    
 
 I2c (Inter-Integrated Circuit) protocol is a serial communication protocol and is normally used for short distance communication means communication within same circuit board. It's a simple bus having 2 wires for data communication between master and slaves they are SDA and SCL. SDA is data signal line (Serial data), SCL is clock signal line(Serial clock used for all data communication).   
